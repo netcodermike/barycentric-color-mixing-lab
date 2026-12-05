@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Move a point inside a triangle and see how each vertex contributes to the blended color.">
+  <title>Barycentric Color Mixing Lab</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+<main class="lab mix">
+  <div class="intro"><div><h1>Barycentric Color Mixing Lab</h1><p>Move a point inside a triangle and see how each vertex contributes to the blended color.</p></div><a href="https://github.com/netcodermike/barycentric-color-mixing-lab">Project source ↗</a></div>
+  <div class="workspace">
+    <section class="panel stage" aria-labelledby="stage-title">
+      <h2 id="stage-title">Blend inside the triangle</h2>
+      <svg id="plot" class="plot" viewBox="0 0 600 360" role="img" aria-label="Colored triangle with an interactive color probe"></svg>
+      <dl id="stats" class="stats"></dl>
+      <div id="results"></div>
+      <p id="status" aria-live="polite"></p>
+    </section>
+    <section class="panel settings" aria-label="Experiment controls">
+      <h2>Controls</h2>
+
+        <fieldset><legend>Vertex colors</legend><div class="swatches">
+          <label>A<input id="color-a" type="color" value="#fa799e"></label>
+          <label>B<input id="color-b" type="color" value="#70e6ae"></label>
+          <label>C<input id="color-c" type="color" value="#6495ff"></label>
+        </div></fieldset>
+        <label>Interpolation<select id="space"><option value="srgb">Encoded sRGB</option>
+          <option value="linear">Linear light</option></select></label>
+        <label>Probe x <output id="x-out"></output><input id="probe-x" type="range" min="105" max="495" step="0.1" value="300"></label>
+        <label>Probe y <output id="y-out"></output><input id="probe-y" type="range" min="35" max="301" step="0.1" value="212.3"></label>
+        <button id="center" type="button">Center probe</button>
+      <details><summary>How it works</summary><p>The three barycentric weights sum to one. Each weight is the portion of the total area in the triangle opposite that vertex. For linear light, the sRGB channels are decoded before mixing and encoded again afterward.</p></details>
+    </section>
+  </div>
+</main>
+</body>
+</html>
