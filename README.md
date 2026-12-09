@@ -1,5 +1,7 @@
 # Barycentric Color Mixing Lab
 
+Turn on **Compare both color spaces** to see the encoded sRGB and linear-light swatches for the same probe and vertex colors.
+
 Move a point inside a triangle and see how each vertex contributes to the blended color.
 
 [Open the browser app](https://surfingcoder.com/apps/barycentric-color-mixing-lab/)

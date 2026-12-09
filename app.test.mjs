@@ -12,6 +12,13 @@ test('each vertex has a pure weight and the centroid has equal weights', () => {
   assert.ok(center.every(weight => Math.abs(weight - 1 / 3) < 1e-12));
 });
 
+test('valid barycentric weights are independent of triangle scale', () => {
+  const tiny = [[0, 0], [3e-8, 0], [0, 3e-8]];
+  const center = barycentric([1e-8, 1e-8], tiny);
+  assert.ok(center.every(weight => Math.abs(weight - 1 / 3) < 1e-12));
+  assert.throws(() => barycentric([0, 1], [[0, 0], [1, 1], [2, 2]]), RangeError);
+});
+
 test('outside points project to the nearest edge or vertex', () => {
   assert.deepEqual(closestProbe([1, -3], triangle), [1, 0]);
   assert.deepEqual(closestProbe([6, -4], triangle), [3, 0]);
